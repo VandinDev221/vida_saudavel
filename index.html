@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  Vida Saudável - Dashboard (página inicial)
+  Navegação: Nutrição → nutricao.html
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#22c55e" id="meta-theme-color">
+  <meta name="description" content="Dashboard Vida Saudável - Acompanhe calorias, exercícios, água e peso.">
+  <title>Vida Saudável - Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
+  <div class="app">
+    <!-- Sidebar (desktop/tablet) -->
+    <aside class="sidebar" aria-label="Navegação principal">
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item active" aria-current="page" title="Home">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </a>
+        <a href="nutricao.html" class="nav-item" title="Nutrição">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13 2.86 1.42 4.04-.5 4.04-.5-1.03 2.24-1.98 4.47-4.07 5.98zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        </a>
+        <a href="exercicios.html" class="nav-item" title="Exercícios">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9 3.57 6.43 2 5 3.43 4 2 2 4 3.43 5.57 6.43 4 8 5.57 10.57 4 12 5.43 17 10.57 15.57 12 17 10.57 18.43 12 22 8.43 20.57 7 22 5.57 20.57 4 17 7.57 12 2.57 10.57 4 9 5.57z"/></svg>
+        </a>
+        <a href="meditacao.html" class="nav-item" title="Meditação">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        </a>
+        <a href="relatorios.html" class="nav-item" title="Relatórios">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+        </a>
+        <a href="perfil.html" class="nav-item" title="Meu perfil">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Bottom nav (mobile) -->
+    <nav class="bottom-nav" aria-label="Navegação mobile">
+      <a href="index.html" class="bottom-nav-item active" aria-current="page" title="Home">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="nutricao.html" class="bottom-nav-item" title="Nutrição">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13 2.86 1.42 4.04-.5 4.04-.5-1.03 2.24-1.98 4.47-4.07 5.98zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span>Nutrição</span>
+      </a>
+      <a href="exercicios.html" class="bottom-nav-item" title="Exercícios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9 3.57 6.43 2 5 3.43 4 2 2 4 3.43 5.57 6.43 4 8 5.57 10.57 4 12 5.43 17 10.57 15.57 12 17 10.57 18.43 12 22 8.43 20.57 7 22 5.57 20.57 4 17 7.57 12 2.57 10.57 4 9 5.57z"/></svg>
+        <span>Exercícios</span>
+      </a>
+      <a href="meditacao.html" class="bottom-nav-item" title="Meditação">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>Meditação</span>
+      </a>
+      <a href="relatorios.html" class="bottom-nav-item" title="Relatórios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+        <span>Relatórios</span>
+      </a>
+      <a href="perfil.html" class="bottom-nav-item" title="Perfil">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span>Perfil</span>
+      </a>
+    </nav>
+
+    <!-- Main -->
+    <main class="main" id="main-content">
+      <!-- Header: faixa verde no topo + barra branca -->
+      <div class="header-wrap">
+        <div class="header-strip"></div>
+        <header class="header">
+          <a href="index.html" class="logo">
+          <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </span>
+          <span class="logo-text">Vida Saudável</span>
+        </a>
+        <div class="search-bar">
+          <input type="text" placeholder="Buscar..." aria-label="Buscar">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar modo escuro/claro" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+        </button>
+        <button type="button" class="btn-metas" id="btn-metas" title="Definir metas">Metas</button>
+        <a href="perfil.html" class="user-menu" title="Meu perfil">
+          <img src="https://i.pravatar.cc/80?img=5" alt="" class="user-avatar" id="header-avatar">
+          <div class="user-info">
+            <span class="user-greeting" id="header-greeting">Olá, Ana!</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+        </a>
+        </header>
+      </div>
+
+      <!-- Conteúdo principal do Dashboard -->
+      <div class="content">
+        <!-- 1. Cards de métricas -->
+        <section class="metrics-row">
+          <div class="metric-card calories" data-metric="calories">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8c0-4.06-3.5-7.78-7.5-8.33zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.78-4.78 4.78z"/></svg></div>
+            <div class="metric-content">
+              <span class="metric-value">1,200</span>
+              <span class="metric-unit">Kcal</span>
+            </div>
+            <span class="metric-label">Calorias Hoje</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card exercises" data-metric="exercise">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.49 5.48c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-2.8 0-5-1.5-6.1-3.7l-1.4.8-2.1-3.5 2.1-1.2 2.1 3.5c.2.3.5.6.9.9l-1.5 6.9z"/></svg></div>
+            <div class="metric-content">
+              <span class="metric-value">45</span>
+              <span class="metric-unit">min</span>
+            </div>
+            <span class="metric-label">Exercícios</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card water" data-metric="water">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69L6.36 8.34C4.94 9.76 4 11.76 4 14c0 3.31 2.69 6 6 6s6-2.69 6-6c0-2.24-.94-4.24-2.36-5.66L12 2.69z"/></svg></div>
+            <div class="metric-content">
+              <span class="metric-value">2.5</span>
+              <span class="metric-unit">L</span>
+            </div>
+            <span class="metric-label">Água Consumida</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card weight" data-metric="weight">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-1.85.63-3.55 1.69-4.9L7.6 6.4 12 10.79l4.4-4.39 1.41 1.41C17.37 8.45 18 10.15 18 12c0 4.41-3.59 8-8 8zm0-12.5c-1.38 0-2.5 1.12-2.5 2.5s1.12 2.5 2.5 2.5 2.5-1.12 2.5-2.5-1.12-2.5-2.5-2.5z"/></svg></div>
+            <div class="metric-content">
+              <span class="metric-value">62,3</span>
+              <span class="metric-unit">kg</span>
+            </div>
+            <span class="metric-label">Peso Atual</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+        </section>
+
+        <!-- 2. Progresso Semanal + Dicas de Saúde -->
+        <section class="grid-row-2">
+          <div class="card card-chart">
+            <button type="button" class="card-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+            <h3 class="card-title">Progresso Semanal</h3>
+            <p class="card-subtitle">Calorias Queimadas</p>
+            <div class="chart-wrap">
+              <canvas id="chartCalories" aria-label="Gráfico de calorias queimadas por dia"></canvas>
+            </div>
+            <p class="chart-meta" id="chart-calories-meta">Meta: 500 Kcal/Dia</p>
+          </div>
+          <div class="card card-tips">
+            <button type="button" class="card-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+            <h3 class="card-title">Dicas de Saúde</h3>
+            <div class="tips-content">
+              <div class="tips-image" style="background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=250&fit=crop');"></div>
+              <p class="tips-text">5 Alimentos para Aumentar sua Imunidade</p>
+              <div class="tips-footer">
+                <span class="tips-today" aria-label="Progresso hoje">01% HOJE</span>
+                <button type="button" class="btn btn-primary">Leia Mais</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Refeição do Dia + Atividade de Hoje -->
+        <section class="grid-row-3">
+          <div class="card card-meal" id="card-meal">
+            <h3 class="card-title">Refeição do Dia</h3>
+            <div class="meal-image" id="meal-image"></div>
+            <p class="meal-name" id="meal-name">Nenhuma receita ainda</p>
+            <div class="meal-actions">
+              <span class="btn btn-orange" id="meal-kcal">-- Kcal</span>
+              <a href="nutricao.html" class="btn btn-success">Ver Receitas</a>
+            </div>
+          </div>
+          <div class="card card-activity" id="card-activity">
+            <h3 class="card-title">Atividade de Hoje</h3>
+            <div class="activity-split">
+              <div class="activity-workout">
+                <div class="workout-img" id="workout-img"></div>
+                <h4 id="workout-title">Treino de Hoje</h4>
+                <p class="activity-detail" id="workout-meta">0 min · 0 Kcal</p>
+                <button type="button" class="btn btn-success" id="btn-iniciar-treino">Registrar Treino</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Consumo de Água + Monitoramento do Peso -->
+        <section class="grid-row-2">
+          <div class="card card-water">
+            <h3 class="card-title">Consumo de Água</h3>
+            <div class="water-header">
+              <svg class="water-drop-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69L6.36 8.34C4.94 9.76 4 11.76 4 14c0 3.31 2.69 6 6 6s6-2.69 6-6c0-2.24-.94-4.24-2.36-5.66L12 2.69z"/></svg>
+              <p class="water-text" id="water-text">2.5 / 3 Litros Bebidos</p>
+            </div>
+            <div class="water-glasses" id="water-glasses">
+              <div class="glass full"></div>
+              <div class="glass full"></div>
+              <div class="glass full"></div>
+              <div class="glass full"></div>
+              <div class="glass full"></div>
+              <div class="glass partial"></div>
+            </div>
+          </div>
+          <div class="card card-weight-chart">
+            <button type="button" class="card-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+            <h3 class="card-title">Monitoramento do Peso</h3>
+            <div class="chart-wrap">
+              <canvas id="chartWeight" aria-label="Gráfico de peso ao longo do mês"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/perfil.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

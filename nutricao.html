@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#22c55e" id="meta-theme-color">
+  <meta name="description" content="Nutrição - Vida Saudável. Acompanhe calorias, macronutrientes e plano alimentar.">
+  <title>Nutrição - Vida Saudável</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item" title="Home">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </a>
+        <a href="nutricao.html" class="nav-item active" aria-current="page" title="Nutrição">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13 2.86 1.42 4.04-.5 4.04-.5-1.03 2.24-1.98 4.47-4.07 5.98zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        </a>
+        <a href="exercicios.html" class="nav-item" title="Exercícios">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9 3.57 6.43 2 5 3.43 4 2 2 4 3.43 5.57 6.43 4 8 5.57 10.57 4 12 5.43 17 10.57 15.57 12 17 10.57 18.43 12 22 8.43 20.57 7 22 5.57 20.57 4 17 7.57 12 2.57 10.57 4 9 5.57z"/></svg>
+        </a>
+        <a href="meditacao.html" class="nav-item" title="Meditação">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        </a>
+        <a href="relatorios.html" class="nav-item" title="Relatórios">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+        </a>
+        <a href="perfil.html" class="nav-item" title="Meu perfil">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </a>
+      </nav>
+    </aside>
+
+    <nav class="bottom-nav" aria-label="Navegação mobile">
+      <a href="index.html" class="bottom-nav-item" title="Home">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="nutricao.html" class="bottom-nav-item active" aria-current="page" title="Nutrição">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13 2.86 1.42 4.04-.5 4.04-.5-1.03 2.24-1.98 4.47-4.07 5.98zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+        <span>Nutrição</span>
+      </a>
+      <a href="exercicios.html" class="bottom-nav-item" title="Exercícios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.57 14.86L22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9 3.57 6.43 2 5 3.43 4 2 2 4 3.43 5.57 6.43 4 8 5.57 10.57 4 12 5.43 17 10.57 15.57 12 17 10.57 18.43 12 22 8.43 20.57 7 22 5.57 20.57 4 17 7.57 12 2.57 10.57 4 9 5.57z"/></svg>
+        <span>Exercícios</span>
+      </a>
+      <a href="meditacao.html" class="bottom-nav-item" title="Meditação">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>Meditação</span>
+      </a>
+      <a href="relatorios.html" class="bottom-nav-item" title="Relatórios">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/></svg>
+        <span>Relatórios</span>
+      </a>
+      <a href="perfil.html" class="bottom-nav-item" title="Perfil">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <span>Perfil</span>
+      </a>
+    </nav>
+
+    <main class="main" id="main-content">
+      <div class="header-wrap">
+        <div class="header-strip"></div>
+        <header class="header">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </span>
+            <span class="logo-text">Vida Saudável</span>
+          </a>
+          <div class="search-bar">
+            <input type="text" placeholder="Buscar..." aria-label="Buscar">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar modo escuro/claro" title="Alternar tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </button>
+        <button type="button" class="btn-metas" id="btn-metas" title="Definir metas">Metas</button>
+        <a href="perfil.html" class="user-menu" title="Meu perfil">
+          <img src="https://i.pravatar.cc/80?img=5" alt="" class="user-avatar" id="header-avatar">
+          <div class="user-info">
+            <span class="user-greeting" id="header-greeting">Olá, Ana!</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+        </a>
+        </header>
+      </div>
+
+      <!-- Conteúdo da página Nutrição -->
+      <div class="content page-nutricao">
+        <h1 class="page-title">
+          <svg class="page-title-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          Nutrição
+        </h1>
+
+        <section class="metrics-row">
+          <div class="metric-card calories" data-metric="calories">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8c0-4.06-3.5-7.78-7.5-8.33z"/></svg></div>
+            <div class="metric-content"><span class="metric-value">1,200</span><span class="metric-unit">Kcal</span></div>
+            <span class="metric-label">Calorias Hoje</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card exercises" data-metric="macros">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v2c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9h2c0 6.08-4.93 11-11 11S0 18.08 0 12 4.92 1 11 1V2zm-1 4v2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5h2c0 3.87-3.13 7-7 7s-7-3.13-7-7 3.13-7 7-7z"/></svg></div>
+            <div class="metric-content"><span class="metric-value">90</span><span class="metric-unit">g</span></div>
+            <span class="metric-label">Macronutrientes</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card water" data-metric="water">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69L6.36 8.34C4.94 9.76 4 11.76 4 14c0 3.31 2.69 6 6 6s6-2.69 6-6c0-2.24-.94-4.24-2.36-5.66L12 2.69z"/></svg></div>
+            <div class="metric-content"><span class="metric-value">2.5</span><span class="metric-unit">L</span></div>
+            <span class="metric-label">Água Consumida</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+          <div class="metric-card weight">
+            <div class="metric-icon-wrap"><svg class="metric-icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></div>
+            <div class="metric-content"><span class="metric-value">3</span><span class="metric-unit">refeições</span></div>
+            <span class="metric-label">Refeições Hoje</span>
+            <button type="button" class="card-dropdown" aria-label="Opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          </div>
+        </section>
+
+        <section class="card card-resumo">
+          <button type="button" class="card-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          <h3 class="card-title">Resumo Nutricional</h3>
+          <p class="card-subtitle" style="margin-bottom: 8px;">Defina os valores do dia. Use o botão abaixo para registrar proteínas, carboidratos e gorduras em gramas.</p>
+          <button type="button" class="btn btn-success btn-sm" id="btn-registro-macros" style="margin-bottom: 16px;">Registrar macros</button>
+          <div class="resumo-grid">
+            <div class="resumo-chart-wrap">
+              <div class="resumo-chart-size">
+                <canvas id="chartMacros" aria-label="Macronutrientes"></canvas>
+              </div>
+              <div class="resumo-legend">
+                <span class="legend-item"><i class="dot dot-protein"></i> Proteínas 25%</span>
+                <span class="legend-item"><i class="dot dot-carb"></i> Carboidratos 55%</span>
+                <span class="legend-item"><i class="dot dot-fat"></i> Gorduras 20%</span>
+              </div>
+            </div>
+            <div class="resumo-list">
+              <div class="resumo-item"><span class="resumo-dot resumo-dot-protein"></span><span>Proteínas</span><strong>90g</strong></div>
+              <div class="resumo-item"><span class="resumo-dot resumo-dot-carb"></span><span>Carboidratos</span><strong>150g</strong></div>
+              <div class="resumo-item"><span class="resumo-dot resumo-dot-fat"></span><span>Gorduras</span><strong>50g</strong></div>
+              <div class="resumo-bar">
+                <span class="bar-seg bar-protein" style="width:25%"></span>
+                <span class="bar-seg bar-carb" style="width:55%"></span>
+                <span class="bar-seg bar-fat" style="width:20%"></span>
+              </div>
+            </div>
+          </div>
+          <h4 class="card-subsection">Vitaminas. Minerais</h4>
+          <div class="vitaminas-bars">
+            <div class="vitamina-row">
+              <span class="vitamina-label">Vitamina C</span>
+              <div class="vitamina-bar-wrap"><div class="vitamina-bar" style="width:90%"></div></div>
+              <span class="vitamina-value">90 mg / 100 mg</span>
+            </div>
+            <div class="vitamina-row">
+              <span class="vitamina-label">Fibra</span>
+              <div class="vitamina-bar-wrap"><div class="vitamina-bar bar-green" style="width:70%"></div></div>
+              <span class="vitamina-value">21 g / 30 g</span>
+            </div>
+            <div class="vitamina-row">
+              <span class="vitamina-label">Cálcio</span>
+              <div class="vitamina-bar-wrap"><div class="vitamina-bar bar-blue" style="width:60%"></div></div>
+              <span class="vitamina-value">600 mg / 1000 mg</span>
+              <button type="button" class="vitamina-info" aria-label="Informação"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-receitas" id="receitas-section">
+          <h3 class="card-title">Receitas Saudáveis</h3>
+          <p class="card-subtitle" style="margin-bottom: 12px;">Adicione suas próprias receitas e filtre por categoria.</p>
+          <div class="receitas-tabs">
+            <button type="button" class="receita-tab active" data-category="todas">Todas</button>
+            <button type="button" class="receita-tab" data-category="cafe">Café da Manhã</button>
+            <button type="button" class="receita-tab" data-category="almoco">Almoço</button>
+            <button type="button" class="receita-tab" data-category="jantar">Jantar</button>
+          </div>
+          <button type="button" class="btn btn-success btn-sm" id="btn-adicionar-receita" style="margin: 12px 0;">+ Adicionar receita</button>
+          <div class="receitas-grid" id="receitas-grid">
+            <!-- Preenchido por JS com as receitas do usuário -->
+          </div>
+          <p class="receitas-empty" id="receitas-empty" style="display:none; color: var(--text-muted); padding: 24px; text-align: center;">Nenhuma receita ainda. Clique em &quot;Adicionar receita&quot; para começar.</p>
+        </section>
+
+        <section class="card card-plano">
+          <button type="button" class="card-menu" aria-label="Mais opções"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="18" r="1.5"/></svg></button>
+          <h3 class="card-title">Plano Alimentar</h3>
+          <div class="plano-scroll" id="plano-scroll">
+            <!-- Preenchido por JS com as receitas do usuário -->
+          </div>
+          <a href="#receitas-section" class="link-plano">Ver todas as receitas &gt;</a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/perfil.js"></script>
+  <script src="js/pagemetrics.js"></script>
+  <script src="js/nutricao.js"></script>
+</body>
+</html>
